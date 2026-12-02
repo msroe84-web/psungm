@@ -128,6 +128,7 @@ section.s.alt{background:var(--panel)}
 .trio .case{border-top:0;border-left:1px solid var(--line);padding:36px clamp(18px,2vw,32px)}
 .trio .case:first-child{border-left:0;padding-left:0}.trio .case:last-child{padding-right:0}
 .trio .gal{display:block;margin:0 0 20px}.trio .gi{width:100%;display:block}.trio .gi img{aspect-ratio:16/10}
+.gi.tall-c img{object-fit:cover;object-position:top}
 .trio .ch h3{font-size:clamp(22px,2vw,28px)}
 .trio .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0}
 .trio .kpi b{font-size:clamp(20px,1.8vw,26px)}
@@ -164,7 +165,7 @@ section.s.alt{background:var(--panel)}
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;margin-top:6px}
 .gi{grid-column:span 4;margin:0;cursor:zoom-in;border-radius:12px;overflow:hidden;background:var(--panel);position:relative;border:0;padding:0;text-align:left;font:inherit;color:inherit}
 .gi.w6{grid-column:span 6}.gi.w8{grid-column:span 8}.gi.w12{grid-column:span 12}.gi.w3{grid-column:span 3}
-.gi img{width:100%;height:100%;object-fit:cover;object-position:top;aspect-ratio:var(--ar,4/3);transition:transform .4s ease}
+.gi img{width:100%;height:100%;object-fit:contain;object-position:center;background:var(--panel);aspect-ratio:var(--ar,4/3);transition:transform .4s ease}
 .gi:hover img{transform:scale(1.02)}
 .gi figcaption,.gi .cap2{position:absolute;left:8px;bottom:8px;right:8px;font-size:12px;font-weight:700;color:#fff;background:rgb(13 16 22/.72);padding:4px 9px;border-radius:6px;width:max-content;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gi .tall{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;color:#fff;background:var(--blue);padding:2px 8px;border-radius:999px}
@@ -429,8 +430,8 @@ let LB=[],li=0;
 function galHTML(list,title){
   return `<div class="gal">${list.map(x=>{const s=SZ[x.n]||[4,3],ar=s[0]/s[1],tall=ar<0.45;
     const i=LB.push({n:x.n,c:x.c,t:title})-1;
-    const shown=tall?'3/4':(x.w==='w12'?`${s[0]}/${s[1]}`:x.w==='w3'?'3/4':ar<0.8?'4/5':`${Math.max(ar,1.2).toFixed(3)}`);
-    return `<button type="button" class="gi ${x.w}" data-lb="${i}" style="--ar:${shown}" aria-label="${x.c} 크게 보기"><img src="${src(x.n)}" alt="${x.c}" loading="lazy" width="${s[0]}" height="${s[1]}">${tall?'<span class="tall">긴 이미지</span>':''}<span class="cap2">${x.c}</span></button>`;}).join('')}</div>`;
+    const shown=tall?'3/4':`${s[0]}/${s[1]}`;
+    return `<button type="button" class="gi ${x.w}${tall?' tall-c':''}" data-lb="${i}" style="--ar:${shown}" aria-label="${x.c} 크게 보기"><img src="${src(x.n)}" alt="${x.c}" loading="lazy" width="${s[0]}" height="${s[1]}">${tall?'<span class="tall">긴 이미지</span>':''}<span class="cap2">${x.c}</span></button>`;}).join('')}</div>`;
 }
 const kpiHTML=k=>k?`<div class="kpis">${k.map(([b,s,c])=>`<div class="kpi ${c||''}"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`:'';
 const stepsHTML=s=>s?`<ol class="steps">${s.map(([t,ul])=>`<li><b>${t}</b><ul>${ul.map(u=>`<li>${u}</li>`).join('')}</ul></li>`).join('')}</ol>`:'';
