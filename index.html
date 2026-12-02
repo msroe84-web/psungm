@@ -75,22 +75,22 @@ section.s.alt{background:var(--panel)}
 @media(max-width:820px){.sh{grid-template-columns:minmax(0,1fr)}}
 
 /* 타임라인 */
-.tl{border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px;background:var(--bg)}
-.tlx{position:relative;height:28px;margin-left:var(--lw);border-bottom:1px solid var(--line)}
-.tlx span{position:absolute;bottom:6px;transform:translateX(-50%);font:700 13px Figtree,sans-serif;color:var(--mute)}
-.lane{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line)}
-.lane:last-of-type{border-bottom:0}
-.lane>b{font-size:14px;padding-right:12px}
-.lane>b small{display:block;font-weight:400;color:var(--mute);font-size:12px}
-.track{position:relative;height:74px}
-.seg{display:flex;flex-direction:column;justify-content:center;align-items:stretch;position:absolute;top:14px;height:46px;border-radius:10px;padding:5px 9px;overflow:hidden;font-size:12px;line-height:1.3;color:#fff;cursor:pointer;border:0;text-align:left;font-family:inherit}
-.seg b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seg span{display:block;opacity:.85;white-space:nowrap;font-family:Figtree,sans-serif}
-.seg.gray{background:#8a929e}.seg.mk{background:var(--blue)}.seg.ceo{background:linear-gradient(135deg,#0a5cff,#7b4dff)}.seg.now{background:linear-gradient(135deg,#0a5cff,#00a37a)}
-.seg:hover,.seg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.seg.thin b,.seg.thin span{display:none}
-.tl{--lw:clamp(110px,10vw,150px)}
-@media(max-width:820px){.tlw{overflow-x:auto;margin-inline:-4px;padding:0 4px 6px}.tl{min-width:760px}}
+.tlg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute);margin:0 0 12px}
+.tlg i{display:inline-block;width:16px;height:8px;border-radius:4px;margin-right:6px;vertical-align:1px;background:var(--blue)}
+.tl{display:grid;gap:6px;align-items:stretch}
+.tb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 12px 12px;cursor:pointer;overflow:hidden;min-width:0}
+.tb>i,.tlg i{background:var(--blue)}
+.tb>i{position:absolute;left:0;right:0;top:0;height:6px}
+.tb.gray>i,.tlg i.gray{background:#8a929e}.tb.ceo>i,.tlg i.ceo{background:linear-gradient(90deg,#0a5cff,#7b4dff)}.tb.now>i,.tlg i.now{background:linear-gradient(90deg,#0a5cff,#00a37a)}
+.tb .y{font:800 12px Figtree,sans-serif;color:var(--mute)}
+.tb b{font-size:15px;line-height:1.3;word-break:keep-all}
+.tb span{font-size:12.5px;color:var(--mute);line-height:1.4;word-break:keep-all}
+.tb em{font:600 11.5px Figtree,'Noto Sans KR',sans-serif;font-style:normal;color:var(--mute);margin-top:auto;padding-top:8px;word-break:keep-all}
+.tb.now{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}.tb.now em{color:var(--good)}
+.tb:hover{border-color:var(--blue)}.tb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(min-width:821px) and (max-width:1300px){.tl{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+.tb b{overflow-wrap:anywhere}
+@media(max-width:820px){.tl{display:flex;flex-direction:column-reverse;gap:6px}.tb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:2px 10px;padding:12px 14px 12px 20px}.tb>i{right:auto;bottom:0;width:6px;height:auto}.tb .y{grid-row:1/3}.tb span{grid-column:2}.tb em{grid-column:3;grid-row:1/3;padding:0;margin:0;align-self:center;text-align:right}}
 @media(min-width:1400px){.caps{grid-template-columns:repeat(6,minmax(0,1fr))}.jobs{grid-template-columns:repeat(3,minmax(0,1fr))}.md{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .in{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}}
 @media(min-width:821px) and (max-width:1100px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}.figs .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tln{font-size:13px;color:var(--mute);margin:12px 2px 0}
@@ -103,6 +103,7 @@ section.s.alt{background:var(--panel)}
 .job ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink)}
 .job li{margin:3px 0}
 .job.past .role{color:var(--mute)}
+.job .jt{font-size:12.5px;color:var(--mute);margin-top:2px}
 .job:target{outline:2px solid var(--blue);outline-offset:2px}
 .hl{color:var(--good);font-weight:700;white-space:nowrap}
 @media(max-width:820px){.jobs{grid-template-columns:minmax(0,1fr)}}
@@ -247,8 +248,9 @@ footer .contact{margin:0}
 
 <section class="s" id="career"><div class="in">
   <div class="sh"><h2>MD 8년,<br>마케팅 13년</h2><p>남성의류 쇼핑몰 CS·MD로 커머스를 시작해, 대행사 팀장과 대표를 거쳐 인하우스 D2C 총괄까지 왔습니다. 상품을 아는 사람이 광고와 조직을 맡았을 때 어떤 성과가 나는지가 제 커리어의 흐름입니다.</p></div>
-  <div class="tlw"><div class="tl" id="tl"></div></div>
-  <p class="tln">막대 길이는 실제 재직 기간 비율이에요. 막대를 누르면 해당 프로젝트로 이동해요.</p>
+  <div class="tlg" aria-hidden="true"><span><i class="gray"></i>커머스·MD 8년</span><span><i></i>마케팅 13년</span><span><i class="ceo"></i>대표 4년</span><span><i class="now"></i>재직중</span></div>
+  <div class="tl" id="tl"></div>
+  <p class="tln">칸을 누르면 해당 프로젝트로 이동해요.</p>
   <div class="jobs" id="jobs"></div>
 </div></section>
 
@@ -316,40 +318,39 @@ const src=n=>'img/'+n+(n==='fl-gwp3'?'.gif':'.jpg');
 
 /* 경력 (노션 이력서 기준) */
 const JOBS=[
- {id:'livewith',lane:'mk',cls:'now',n:'리브위드',from:'2026-03',to:null,role:'해외 브랜드 국내 런칭 · D2C 총괄',
+ {id:'livewith',t:'인하우스 브랜드 셋업 및 운영',lane:'mk',cls:'now',n:'리브위드',from:'2026-03',to:null,role:'해외 브랜드 국내 런칭 · D2C 총괄',
   pts:['해외 브랜드 <span class="hl">2종</span>(modibodi·minky) 국내 런칭, D2C 자사몰 구축 총괄','본사 대상 카테고리·시장 분석, <b>6개년 중장기 사업 제안</b>','사이트·PG·물류·SEO·회원 체계까지 <b>런칭 셋업 전 과정</b> 총괄','minky 런칭 2개월 <span class="hl">누적 매출 약 2.5억 원</span> (홈쇼핑·공구)']},
- {id:'mind',lane:'mk',cls:'mk',n:'마인드리퍼블릭',from:'2025-05',to:'2025-12',role:'퍼포먼스&그로스팀 신설 · 리드',
+ {id:'mind',t:'인하우스 브랜드 마케팅 / RS 운영',lane:'mk',cls:'mk',n:'마인드리퍼블릭',from:'2025-05',to:'2025-12',role:'퍼포먼스&그로스팀 신설 · 리드',
   pts:['퍼포먼스&그로스팀 신설, 역할·운영 구조 설계','대행 상품·상담 프로세스 설계 (진단표·인바운드 페이지)','대행 브랜드 <span class="hl">월 매출 300만 → 2,800만 원</span> (광고 3개월)']},
- {id:'drpawpaw',lane:'mk',cls:'mk',n:'닥터포포 코리아',from:'2023-11',to:'2024-11',role:'영국 뷰티 브랜드 · 자사몰 마케팅 총괄',
+ {id:'drpawpaw',t:'인하우스 브랜드 마케팅 / 운영',lane:'mk',cls:'mk',n:'닥터포포 코리아',from:'2023-11',to:'2024-11',role:'영국 뷰티 브랜드 · 자사몰 마케팅 총괄',
   pts:['퍼포먼스·CRM·콘텐츠 통합 운영','<span class="hl">월 최대 2억 원</span> 광고 예산 운영·성과 관리','비수기 포함 <span class="hl">월 매출 1억 원 이상</span> 유지','와디즈 펀딩 2건 리딩, 달성률 <span class="hl">2,000% 이상</span>']},
- {id:'organic',lane:'mk',cls:'mk',n:'오가닉랩',from:'2022-08',to:'2023-08',role:'유기농 생활용품 · 자사몰 구축 · D2C 전환 총괄',
+ {id:'organic',t:'인하우스 브랜드 마케팅 / 운영',lane:'mk',cls:'mk',n:'오가닉랩',from:'2022-08',to:'2023-08',role:'유기농 생활용품 · 자사몰 구축 · D2C 전환 총괄',
   pts:['자사몰 신규 구축, 외부몰 중심에서 D2C 구조로 전환','자사몰 구축 1개월 <span class="hl">매출 4천만 원</span>','세트·재구매 중심 매출 구조 설계','신규 카테고리 기획 (헴프 타월 카카오메이커스 단독 런칭)']},
- {id:'seoul',lane:'mk',cls:'mk',n:'서울벤처스',from:'2020-09',to:'2022-07',role:'마케팅 대행사 · 퍼포먼스 사업부 리드',
+ {id:'seoul',t:'광고대행사 / RS 운영',lane:'mk',cls:'mk',n:'서울벤처스',from:'2020-09',to:'2022-07',role:'마케팅 대행사 · 퍼포먼스 사업부 리드',
   pts:['약 10인 팀(광고 매니저·AE·디자이너) 리딩','이커머스 클라이언트 <span class="hl">40개+</span>, 월 광고 예산 <span class="hl">1억 원+</span> 운영','브랜드별 KPI 체계·콘텐츠·미디어믹스 운영 기준 수립']},
- {id:'softy',lane:'md',cls:'md',n:'소프티 · 편리성',from:'2019-06',to:'2021-04',role:'개인 쇼핑몰 · 자체 브랜드 운영',
+ {id:'softy',t:'의류 쇼핑몰 / 브랜드',lane:'md',cls:'md',n:'소프티 · 편리성',from:'2019-06',to:'2021-04',role:'개인 쇼핑몰 · 자체 브랜드 운영',
   pts:['기획 → 제작 → 판매 → CS·재고·배송 전 과정 직접 운영','데이터 기반 고수요 상품 기획, 자체 상품 <span class="hl">2,000장 이상</span> 판매','외부 플랫폼 입점·채널 확장']},
- {id:'boxer',lane:'mk',cls:'ceo',n:'박서 · 대표',from:'2015-04',to:'2019-06',role:'인하우스형 마케팅 대행사 공동 창업 · 대표',
+ {id:'boxer',t:'광고대행사 운영',lane:'mk',cls:'ceo',n:'박서 · 대표',from:'2015-04',to:'2019-06',role:'인하우스형 마케팅 대행사 공동 창업 · 대표',
   pts:['패션·뷰티 이커머스 클라이언트 장기 파트너십 운영','상품·콘텐츠·광고 통합 전략 컨설팅','베니토 네이버 월 광고 예산 <span class="hl">300만 → 1.5억 원</span>, 오피스룩 쇼핑몰 1위']},
- {id:'golden',lane:'mk',cls:'mk',n:'골든몽키',from:'2012-05',to:'2015-04',role:'패션 이커머스 광고대행사 · 마케팅 팀장',
+ {id:'golden',t:'의류 쇼핑몰 전문 광고대행사',lane:'mk',cls:'mk',n:'골든몽키',from:'2012-05',to:'2015-04',role:'패션 이커머스 광고대행사 · 마케팅 팀장',
   pts:['MD 관점의 네이버 검색광고 전략 운영','상품 수명주기·마진·재고를 반영한 키워드 구조 설계','주요 패션 브랜드 <span class="hl">ROAS 300% 이상</span> 유지']},
- {id:'md',lane:'md',cls:'md',n:'커머스 MD',from:'2006-07',to:'2012-04',role:'남성의류 쇼핑몰 CS·MD · 제이브로스 · 아보키 · 맨즈굿',
+ {id:'md',t:'이커머스 의류 쇼핑몰 (제이브로스·아보키·맨즈굿)',lane:'md',cls:'md',n:'MD 실무',from:'2006-07',to:'2012-04',role:'남성의류 쇼핑몰 CS·MD',
   pts:['상품 소싱·제작 기획·스타일링·콘텐츠 기획 전 과정','단일 상품 <span class="hl">월 3,000장 이상</span> 판매 히트','룩북·상세페이지 디렉팅으로 전환율 개선']},
 ];
-const MD=[{n:'MD 실무',s:'제이브로스 · 아보키 · 맨즈굿',from:'2006-07',to:'2012-04',go:'job-md'},{n:'소프티',s:'편리성',from:'2019-06',to:'2021-04',go:'job-softy'}];
-const MK=JOBS.filter(j=>j.lane==='mk');
 
 const T0=Date.UTC(2006,0,1),T1=Date.UTC(2027,0,1);
 const ym=s=>{if(!s){const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),1);}const [y,m]=s.split('-').map(Number);return Date.UTC(y,m-1,1);};
 const pos=t=>((t-T0)/(T1-T0)*100);
 const per=(a,b)=>`${a.replace('-','.')} ~ ${b?b.replace('-','.'):'재직중'}`;
 function drawTL(){
-  let h='<div class="tlx">';for(let y=2006;y<=2026;y+=4)h+=`<span style="left:${pos(Date.UTC(y,0,1))}%">${y}</span>`;h+='</div>';
-  const seg=(x,cls,label,sub,target)=>{const a=pos(ym(x.from)),b=pos(ym(x.to)+ (x.to?31*864e5:0)),w=b-a;
-    return `<button type="button" class="seg ${cls} ${w<6?'thin':''}" style="left:${a}%;width:calc(${w}% - 3px)" ${target?`data-go="${target}"`:''} title="${label} · ${per(x.from,x.to)}"><b>${label}</b><span>${sub}</span></button>`;};
-  h+=`<div class="lane"><b>커머스·MD<small>8년</small></b><div class="track">${MD.map(m=>seg(m,'gray',m.n,m.s,m.go)).join('')}</div></div>`;
-  h+=`<div class="lane"><b>마케팅·리드<small>13년 (대표 4년)</small></b><div class="track">${MK.map(j=>seg(j,j.cls,j.n.replace(' · 대표',''),j.cls==='ceo'?'대표':(j.from.slice(0,4)+(j.to?'–'+j.to.slice(2,4):'–')),'case-'+j.id)).join('')}</div></div>`;
-  document.getElementById('tl').innerHTML=h;
-  document.getElementById('jobs').innerHTML=JOBS.map(j=>`<article class="job ${j.cls==='md'?'past':''}" id="job-${j.id}"><h3>${j.n}<span class="num">${per(j.from,j.to)}</span></h3><div class="role">${j.role}</div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
+  const list=[...JOBS].reverse();
+  const mo=j=>Math.max(1,Math.round((ym(j.to)-ym(j.from))/(30.44*864e5))+1);
+  const dur=m=>{const y=Math.floor(m/12),r=m%12;return [y?y+'년':'',r?r+'개월':''].filter(Boolean).join(' ');};
+  const w=j=>j.id==='md'?1.2:1+Math.min(mo(j),60)/60*.8;
+  const tl=document.getElementById('tl');
+  tl.style.gridTemplateColumns=list.map(j=>`minmax(0,${w(j).toFixed(2)}fr)`).join(' ');
+  tl.innerHTML=list.map(j=>`<button type="button" class="tb ${j.cls==='md'?'gray':j.cls}" data-go="${j.lane==='mk'?'case-':'job-'}${j.id}" aria-label="${j.n} ${per(j.from,j.to)}"><i></i><small class="y">${j.from.slice(0,4)}</small><b>${j.n}</b><span>${j.t}</span><em>${j.to?per(j.from,j.to):j.from.replace('-','.')+' ~ 재직중'} · ${dur(mo(j))}</em></button>`).join('');
+  document.getElementById('jobs').innerHTML=JOBS.map(j=>`<article class="job ${j.cls==='md'?'past':''}" id="job-${j.id}"><h3>${j.n}<span class="num">${per(j.from,j.to)}</span></h3><div class="jt">${j.t}</div><div class="role">${j.role}</div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
 }
 
 /* 프로젝트 (노션 포트폴리오 기준) */
