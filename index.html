@@ -227,6 +227,7 @@ section.s.alt{background:var(--panel)}
 .sdr .res h4{color:var(--good)}.sdr .res li::before{background:var(--good)}
 .sdr .res li b{color:var(--good)}
 @media(max-width:820px){.sdr{grid-template-columns:minmax(0,1fr)}}
+.sth{margin:28px 0 12px;font-size:13px;font-weight:700;color:var(--mute)}
 .more{margin-top:14px}
 .more summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--blue);list-style:none;display:inline-flex;gap:6px;align-items:center}
 .more summary::-webkit-details-marker{display:none}
@@ -526,7 +527,7 @@ function drawCases(){
     ${kpiHTML(c.kpi)}
     <div class="sdr"><div class="sit"><h4>상황</h4><ul>${lis(c.sit)}</ul></div><div class="did"><h4>내가 한 일</h4><ul>${lis(c.did)}</ul></div><div class="res"><h4>결과</h4><ul>${lis(c.res)}</ul></div></div>
     ${galHTML(c.gal,c.n)}
-    <details class="more"><summary>진행 과정 자세히</summary>${stepsHTML(c.steps)}</details>
+    <h4 class="sth">진행 과정</h4>${stepsHTML(c.steps)}
   </article>`;
   const one=c=>c.head?v2(c):`<article class="case" id="case-${c.id}" data-group="${c.group}">
     <div class="ch"><div><h3>${c.n}</h3><p class="one">${c.one}</p></div><span class="period">${c.p}</span></div>
