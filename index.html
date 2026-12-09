@@ -248,6 +248,9 @@ section.s.alt{background:var(--panel)}
 .tpo{margin:0 0 16px;color:var(--mute);font-size:15px}
 .trio .hd{font-size:17px}.trio .sdr,.trio .sdr.two{grid-template-columns:minmax(0,1fr)}.trio .rl{font-size:13px}
 @media(max-width:820px){.sdr.two{grid-template-columns:minmax(0,1fr)}}
+.cht{display:flex;align-items:center;gap:14px}
+.lg{flex:none;width:56px;height:56px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);cursor:zoom-in}
+.lg img{width:100%;height:100%;object-fit:cover}
 .sth{margin:28px 0 12px;font-size:13px;font-weight:700;color:var(--mute)}
 .more{margin-top:14px}
 .more summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--blue);list-style:none;display:inline-flex;gap:6px;align-items:center}
@@ -453,7 +456,6 @@ const CASES=[
   role:'해외 브랜드 국내 런칭 · D2C 총괄',
   links:[['modibodi.kr','https://modibodi.kr'],['minky.kr','https://minky.kr']],
   kpi:[['2종','해외 브랜드 국내 런칭'],['2.5억 원','minky 런칭 2개월 누적 매출','g'],['6개년','중장기 사업 제안서']],
-  gal:[g('lw-hero','소이현 앰배서더 · 최화정쇼 방송','w12')],
   subs:[
    {t:'modibodi Korea',one:'호주 흡수형 언더웨어 브랜드 국내 런칭',
     sit:['국내에 아직 들어오지 않은 흡수형 위생팬티 카테고리','식약처 분류·표현 규제를 먼저 풀어야 하는 신규 카테고리','호주 본사 사이트 검수 통과가 공식 오픈 조건'],
@@ -462,7 +464,7 @@ const CASES=[
     steps:[['D2C 자사몰 0→1 구축 & 브랜드 비주얼',['카페24 기반 자사몰 신규 구축 및 공식 오픈, 호주 본사 사이트 검수 통과','토스페이먼츠 PG·네이버페이 연동, 회원 등급제, WMS 물류 연동','GA4·Search Console·네이버 서치어드바이저 세팅 및 SEO 최적화','배우 소이현 앰배서더 브랜드 필름(야외 테니스 컨셉) 기획·콘티 디렉팅, 상세·SNS 콘텐츠 디자인 총괄']],
      ['본사 커뮤니케이션을 위한 카테고리·시장 분석 제안서',['흡수형 위생용품 카테고리 국내 시장 조사 및 경쟁 구도 분석','국내 시장 진입 단계별 향후 6개년 성장 전망·사업 계획 제안서 작성','호주 본사와 같은 기준의 데이터로 국내 실행안을 설득·조율하는 구조 설계']],
      ['규제 기반 상세 설계 & 런칭 준비 셋업',['신규 카테고리(흡수형 위생팬티) 진입을 위한 식약처 분류 기준·표현 가이드라인 수립, KATRI 기능성 시험으로 소구 근거를 먼저 확보한 뒤 상세페이지 설계','자사몰·외부몰·공구 채널별 매출 계획 및 손익 모델, 공동구매 수익 배분 구조 설계','3PL 비교 분석으로 물류 운영사 선정, 객단가 상승을 위한 GWP 전략 및 그랜드 런칭 기획']]],
-    gal:[g('mb-pc','자사몰 메인 (PC)','w8'),g('mb-m','자사몰 메인 (모바일)','w4'),g('mb-film','소이현 브랜드 필름 스틸','w12'),g('mb-story1','소이현 콘텐츠','w3'),g('mb-story2','소이현 콘텐츠','w3'),g('mb-detail1','상세페이지 기획 1','w3'),g('mb-detail2','상세페이지 기획 2','w3'),g('mb-meta1','META 콘텐츠 1','w3'),g('mb-meta2','META 콘텐츠 2','w3'),g('mb-meta3','META 콘텐츠 3','w3'),g('mb-meta4','META 콘텐츠 4','w3'),g('mb-gwp','런칭 GWP 구성 (박스·세탁망·파우치)','w6'),g('mb-set','객단가 상승을 위한 세트 구성 설계','w6')]},
+    gal:[g('lw-hero','소이현 앰배서더 · 최화정쇼 방송','w12'),g('mb-pc','자사몰 메인 (PC)','w8'),g('mb-m','자사몰 메인 (모바일)','w4'),g('mb-film','소이현 브랜드 필름 스틸','w12'),g('mb-story1','소이현 콘텐츠','w3'),g('mb-story2','소이현 콘텐츠','w3'),g('mb-detail1','상세페이지 기획 1','w3'),g('mb-detail2','상세페이지 기획 2','w3'),g('mb-meta1','META 콘텐츠 1','w3'),g('mb-meta2','META 콘텐츠 2','w3'),g('mb-meta3','META 콘텐츠 3','w3'),g('mb-meta4','META 콘텐츠 4','w3'),g('mb-gwp','런칭 GWP 구성 (박스·세탁망·파우치)','w6'),g('mb-set','객단가 상승을 위한 세트 구성 설계','w6')]},
    {t:'minky Korea',one:'영국 홈케어 브랜드 국내 런칭 · 진행 중',
     sit:['85년 역사 · 영국 왕실 인증 홈케어 브랜드의 국내 첫 진출','홈쇼핑·공동구매로 초기 매출과 인지를 함께 만들어야 하는 단계'],
     did:['카페24 별도 자사몰 구축, 브랜드 메시지 정비와 SEO·분석 도구 세팅','KATRI·Eurofins 시험 근거(흡수율 1,030% · 항균 99.9% · 내구성 14,400회)를 전면에 둔 상세페이지 기획','방송·공구 전용 구성(행주 11장 등) 기획으로 객단가 설계','방송·공구 일정에 맞춰 광고 예산과 소재를 탄력적으로 운영하는 집행 구조 설계'],
@@ -476,7 +478,6 @@ const CASES=[
   head:'퍼포먼스&그로스팀을 새로 만들어, 대행 브랜드 월 매출을 광고 3개월 만에 300만 → 2,800만 원(9.3배)으로 키웠습니다',
   role:'퍼포먼스&그로스팀 신설 · 리드, 자사 PB 브랜드 마케팅 총괄',
   kpi:[['9.3배','에크멀 월 매출 300만 → 2,800만 원 (3개월)','g'],['R/S','광고 3개월 만에 수익 배분 구간 진입'],['팀 신설','퍼포먼스&그로스팀']],
-  gal:[g('mr-hero','마인드리퍼블릭','w12')],
   subs:[
    {t:'FLONA',one:'내부 PB 뷰티 브랜드 · 마케팅 및 자사몰 운영 총괄',
     sit:['자사 PB 뷰티 브랜드','페이스 괄사 단일 히어로 제품에 매출이 집중된 구조'],
@@ -485,7 +486,7 @@ const CASES=[
     steps:[['히어로 제품 의존 구조 → 카테고리 중심 매출 구조',['페이스 괄사 단일 제품에 집중된 매출 구조에서 바디 크림 라인을 신규 주력 카테고리로 전환','바디 크림 상세페이지 리디자인과 메시지 정비로 신규·반복 구매 상품군으로 육성']],
      ['셀룰라이트 크림 GWP 시즌 캠페인',['비주류 제품을 여름 시즌 이슈형 상품으로 리포지셔닝','‘쿨링감 보완’ 목적의 키링 선풍기 GWP 기획, 30~40대 여성 타깃 집중 공략','바르는 다이어트·울퉁불퉁·쿨링 등 상세페이지 핵심 메시지 구조화','리치한 제형의 단점을 GWP 시너지로 상쇄하며 전월 대비 판매량 급증']],
      ['CRM 자동화 기반 재구매 퍼널',['데이터라이즈로 구매 후 시점별(7·14·30일) 자동 메시지 설계','1차 첫 구매 미니 듀오 체험 → 2차 가격 진입 장벽 완화 → 3차 만족도 기반 크로스셀링','장바구니 이탈 고객 대상 UGC 콘텐츠 연계 메시지 운영']]],
-    gal:[g('fl-body1','바디 크림 카테고리 전환','w6'),g('fl-body2','바디 크림 상세페이지','w6'),g('fl-gwp1','셀룰라이트 크림 GWP 캠페인','w12'),g('fl-gwp2','시즌 캠페인 상세','w6'),g('fl-gwp3','GWP 혜택 안내','w6'),g('fl-crm1','CRM 자동 메시지','w3'),g('fl-crm2','CRM 자동 메시지','w3'),g('fl-c1','콘텐츠 기획','w3'),g('fl-c2','콘텐츠 기획','w3'),g('fl-c3','콘텐츠 기획','w6'),g('fl-c4','셀룰라이트 광고 소재','w6')]},
+    gal:[g('mr-hero','마인드리퍼블릭','w12'),g('fl-body1','바디 크림 카테고리 전환','w6'),g('fl-body2','바디 크림 상세페이지','w6'),g('fl-gwp1','셀룰라이트 크림 GWP 캠페인','w12'),g('fl-gwp2','시즌 캠페인 상세','w6'),g('fl-gwp3','GWP 혜택 안내','w6'),g('fl-crm1','CRM 자동 메시지','w3'),g('fl-crm2','CRM 자동 메시지','w3'),g('fl-c1','콘텐츠 기획','w3'),g('fl-c2','콘텐츠 기획','w3'),g('fl-c3','콘텐츠 기획','w6'),g('fl-c4','셀룰라이트 광고 소재','w6')]},
    {t:'대행 사례 · 에크멀',one:'R/S 대행 브랜드로, 자사몰 개선과 전략 상품 운영을 함께 진행했습니다',
     sit:['R/S(수익 배분) 계약 대행 브랜드, 매출 확대 니즈가 분명한 상황','브랜드 감도를 우선한 리뉴얼로 고객에게 낯설고 불편한 UX','외부몰 등록이 어려운 유통기한 임박 재고'],
     did:['브랜드 무드는 유지하고 UI/UX 전면 개선 — 결제(토스페이먼츠)·회원가입 동선 단순화','상세페이지 리디자인, 업셀·크로스셀 구조 설계','임박 재고를 ‘마지막 체험 기회’ 메시지의 자사몰 단독 구성 캠페인으로 전환','광고 운영과 상품·메시지 전략을 연결한 퍼포먼스 운영'],
@@ -564,18 +565,18 @@ const stepsHTML=s=>s?`<ol class="steps">${s.map(([t,ul])=>`<li><b>${t}</b><ul>${
 function drawCases(){
   LB=[];
   const lis=a=>a.map(x=>`<li>${x}</li>`).join('');
-  const sdr=x=>`<div class="sdr${x.sit?'':' two'}">${x.sit?`<div class="sit"><h4>상황</h4><ul>${lis(x.sit)}</ul></div>`:''}<div class="did"><h4>내가 한 일</h4><ul>${lis(x.did)}</ul></div><div class="res"><h4>결과</h4><ul>${lis(x.res)}</ul></div></div>`;
+  const sdr=x=>`<div class="sdr${x.sit?'':' two'}">${x.sit?`<div class="sit"><h4>상황</h4><ul>${lis(x.sit)}</ul></div>`:''}<div class="did"><h4>실행</h4><ul>${lis(x.did)}</ul></div><div class="res"><h4>결과</h4><ul>${lis(x.res)}</ul></div></div>`;
   const steps=s=>s?`<h4 class="sth">진행 과정</h4>${stepsHTML(s)}`:'';
   const links=l=>l?`<span><b>사이트</b>${l.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(' · ')}</span>`:'';
   const tabs=c=>`<div class="tabs" role="tablist" aria-label="${c.n} 브랜드">${c.subs.map((s,i)=>`<button type="button" role="tab" class="tab" data-tab="${c.id}-${i}" aria-selected="${i===0}" aria-controls="tp-${c.id}-${i}">${s.t}</button>`).join('')}</div>
     ${c.subs.map((s,i)=>`<div class="tp" id="tp-${c.id}-${i}" role="tabpanel"${i?' hidden':''}><p class="tpo">${s.one}</p>${kpiHTML(s.kpi)}${sdr(s)}${galHTML(s.gal,c.n+' · '+s.t)}${steps(s.steps)}</div>`).join('')}`;
+  const logo=c=>{const x=c.gal[0],i=LB.push({n:x.n,c:x.c,t:c.n})-1;return `<button type="button" class="lg" data-lb="${i}" aria-label="${c.n} 이미지 크게 보기"><img src="${src(x.n)}" alt="" loading="lazy"></button>`;};
   const card=c=>{const top=c.group==='agency';return `<article class="case" id="case-${c.id}" data-group="${c.group}">
-    ${top?galHTML(c.gal,c.n):''}
-    <div class="ch"><div><h3>${c.n}</h3><p class="one">${c.one}</p></div><span class="period">${c.p}</span></div>
+    <div class="ch"><div class="cht">${top?logo(c):''}<div><h3>${c.n}</h3><p class="one">${c.one}</p></div></div><span class="period">${c.p}</span></div>
     <p class="hd">${c.head}</p>
     <p class="rl"><span><b>역할</b>${c.role}</span><span><b>업종</b>${c.cat.join(' · ')}</span><span><b>채널</b>${c.ch.join(' · ')}</span>${links(c.links)}</p>
     ${kpiHTML(c.kpi)}
-    ${c.subs?galHTML(c.gal,c.n)+tabs(c):sdr(c)+(top?'':galHTML(c.gal,c.n))+steps(c.steps)}
+    ${c.subs?tabs(c):sdr(c)+(top?'':galHTML(c.gal,c.n))+steps(c.steps)}
   </article>`;};
   document.getElementById('cases').innerHTML=CASES.filter(c=>c.group!=='agency').map(card).join('')+`<div class="trio">${CASES.filter(c=>c.group==='agency').map(card).join('')}</div>`;
   const f=document.getElementById('filter');
