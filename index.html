@@ -332,7 +332,6 @@ footer .contact{margin:0}
   <div class="tlg" aria-hidden="true"><span><i></i>브랜드 운영 · 광고 마케팅 13년 (대표 4년 포함)</span><span><i class="gray"></i>커머스·MD · 쇼핑몰 운영 8년</span><span><i class="now"></i>재직중</span></div>
   <div class="tl" id="tl"></div>
   <p class="tln">칸을 누르면 해당 프로젝트로 이동해요.</p>
-  <div class="jobs" id="jobs"></div>
 </div></section>
 
 <section class="s alt" id="caps"><div class="in">
@@ -362,7 +361,7 @@ footer .contact{margin:0}
   </div>
   <div class="demo" id="demo"><div><b>psungm 업무 도구 데모</b><p>예시 브랜드 숫자로 직접 눌러 볼 수 있어요. 입력해도 저의 실제 데이터에는 영향이 없어요.</p></div><a class="cta" id="demoLink" href="#" target="_blank" rel="noopener">데모 열기 →</a></div>
 
-  <div style="margin-top:56px">
+  <div id="md-origin" style="margin-top:56px;scroll-margin-top:80px">
     <div class="sh" style="margin-bottom:20px"><h2 style="font-size:clamp(24px,2.6vw,32px)">출발점은 MD</h2><p>상품 기획과 마케팅을 분리하지 않는 사고 방식은 MD와 자체 브랜드 운영에서 시작됐습니다. “광고 성과를 만드는 마케터” 이전에 “팔릴 수 있는 상품 구조를 이해하는 사람”으로 성장했습니다.</p></div>
     <div class="md">
       <div><h3>MD 실무 <small style="color:var(--mute);font-weight:400">제이브로스 · 아보키 · 맨즈굿</small></h3><ul><li>상품 소싱, 제작 기획, 스타일링, 콘텐츠 기획 전 과정 수행</li><li>고객 피드백 기반 상품 개선 및 가격·구성 전략 수립</li><li>단일 상품 <span class="hl">월 3,000장 이상</span> 판매 히트 사례</li><li>룩북·상세페이지 콘텐츠 디렉팅으로 전환율 개선</li></ul></div>
@@ -432,7 +431,7 @@ function drawTL(){
   tl.style.gridTemplateColumns=`repeat(${n+1},minmax(0,1fr))`;
   tl.innerHTML=list.map((j,i)=>(i?`<i class="seg ${cls(j)==='gray'?'gray':''}" style="grid-column:${i+1}/span 1;--d:${i}"></i>`:'')+
     `<i class="dot ${cls(j)}" style="grid-column:${i+1}/span 2;--d:${i}"></i>`+
-    `<button type="button" style="grid-column:${i+1}/span 2;--d:${i}" class="st ${i%2?'dn':'up'} ${cls(j)}" data-go="${j.lane==='mk'?'case-':'job-'}${j.id}" aria-label="${j.n} ${per(j.from,j.to)}"><i class="md"></i><small class="y">${j.from.slice(0,4)}</small><b>${j.n}</b><span>${j.t}</span><strong>${j.k}</strong><em>${per(j.from,j.to)} · ${dur(mo(j))}</em></button>`).join('')
+    `<button type="button" style="grid-column:${i+1}/span 2;--d:${i}" class="st ${i%2?'dn':'up'} ${cls(j)}" data-go="${j.lane==='mk'?'case-'+j.id:'md-origin'}" aria-label="${j.n} ${per(j.from,j.to)}"><i class="md"></i><small class="y">${j.from.slice(0,4)}</small><b>${j.n}</b><span>${j.t}</span><strong>${j.k}</strong><em>${per(j.from,j.to)} · ${dur(mo(j))}</em></button>`).join('')
     +`<i class="seg tail" style="grid-column:${n+1}/span 1;--d:${n}"></i>`;
   if(!RM.matches&&'IntersectionObserver' in window){
     tl.classList.add('anim');
@@ -440,8 +439,11 @@ function drawTL(){
       requestAnimationFrame(()=>tl.classList.add('on'));setTimeout(()=>tl.classList.add('done'),n*240+1200);},{threshold:.3});
     io.observe(tl);
   }
-  document.getElementById('jobs').innerHTML=JOBS.map(j=>`<article class="job ${j.cls==='md'?'past':''}" id="job-${j.id}"><h3>${j.n}<span class="num">${per(j.from,j.to)}</span></h3><div class="jt">${j.t}</div><div class="role">${j.role}</div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
 }
+
+/* 보관: 경력 섹션 회사 카드 (2026-12-09 숨김 — 노선도·프로젝트와 내용 중복).
+   되살리려면 #career 의 .tln 아래에 <div class="jobs" id="jobs"></div> 를 넣고 drawTL() 끝에 drawJobs(); 를 부른다. 데이터는 JOBS 의 role·pts 에 그대로 있다. */
+function drawJobs(){const el=document.getElementById('jobs');if(el)el.innerHTML=JOBS.map(j=>`<article class="job ${j.cls==='md'?'past':''}" id="job-${j.id}"><h3>${j.n}<span class="num">${per(j.from,j.to)}</span></h3><div class="jt">${j.t}</div><div class="role">${j.role}</div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');}
 
 /* 프로젝트 (노션 포트폴리오 기준) */
 const g=(n,c,w)=>({n,c,w});
