@@ -251,6 +251,16 @@ section.s.alt{background:var(--panel)}
 .cht{display:flex;align-items:center;gap:14px}
 .lg{flex:none;width:56px;height:56px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);cursor:zoom-in}
 .lg img{width:100%;height:100%;object-fit:cover}
+.ags{display:grid;gap:14px;margin-top:8px}
+.ags .case,.ags .case:first-of-type{border:1px solid var(--line);border-radius:18px;padding:24px clamp(18px,2.4vw,32px);background:var(--bg)}
+.ags .case[hidden]{display:none}
+.ags .ch h3{font-size:clamp(22px,2vw,28px)}
+.ags .hd{font-size:18px;margin-top:12px;max-width:none}
+.agb{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2fr);gap:20px;align-items:start;margin-top:18px}
+.agb .kpis{grid-template-columns:minmax(0,1fr);gap:14px;margin:4px 0 0}
+.agb .kpi b{font-size:clamp(22px,2vw,28px)}
+.agb .sdr{margin:0}
+@media(max-width:820px){.agb{grid-template-columns:minmax(0,1fr)}.agb .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sth{margin:28px 0 12px;font-size:13px;font-weight:700;color:var(--mute)}
 .more{margin-top:14px}
 .more summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--blue);list-style:none;display:inline-flex;gap:6px;align-items:center}
@@ -575,10 +585,9 @@ function drawCases(){
     <div class="ch"><div class="cht">${top?logo(c):''}<div><h3>${c.n}</h3><p class="one">${c.one}</p></div></div><span class="period">${c.p}</span></div>
     <p class="hd">${c.head}</p>
     <p class="rl"><span><b>역할</b>${c.role}</span><span><b>업종</b>${c.cat.join(' · ')}</span><span><b>채널</b>${c.ch.join(' · ')}</span>${links(c.links)}</p>
-    ${kpiHTML(c.kpi)}
-    ${c.subs?tabs(c):sdr(c)+(top?'':galHTML(c.gal,c.n))+steps(c.steps)}
+    ${top?`<div class="agb">${kpiHTML(c.kpi)}${sdr(c)}</div>`:kpiHTML(c.kpi)+(c.subs?tabs(c):sdr(c)+galHTML(c.gal,c.n)+steps(c.steps))}
   </article>`;};
-  document.getElementById('cases').innerHTML=CASES.filter(c=>c.group!=='agency').map(card).join('')+`<div class="trio">${CASES.filter(c=>c.group==='agency').map(card).join('')}</div>`;
+  document.getElementById('cases').innerHTML=CASES.filter(c=>c.group!=='agency').map(card).join('')+`<div class="ags">${CASES.filter(c=>c.group==='agency').map(card).join('')}</div>`;
   const f=document.getElementById('filter');
   f.innerHTML=GROUPS.map(([k,l],i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${l}</button>`).join('');
 }
