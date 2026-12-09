@@ -101,8 +101,8 @@ section.s.alt{background:var(--panel)}
 .tl.anim.on .tb{opacity:1;transform:none}
 .tl.anim.on .tb>i{transform:none}
 .tl.done .tb{transition:border-color .2s}.tl.done .tb>i{transition:none}
-.tb.now>i{background:linear-gradient(90deg,#0a5cff,#00a37a,#0a5cff);background-size:200% 100%;animation:flow 3s linear infinite}
-.tb.now em::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px;animation:ping 1.8s ease-out infinite}
+.tb.now>i{background:linear-gradient(90deg,#0a5cff,#00a37a,#0a5cff);background-size:200% 100%;animation:flow 3s linear 4}
+.tb.now em::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px;animation:ping 1.8s ease-out 6}
 .tl.on .tb.now{animation:arrive .9s ease calc(var(--d)*.2s + .35s) both}
 @keyframes flow{to{background-position:-200% 0}}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 60%,transparent)}100%{box-shadow:0 0 0 7px transparent}}
@@ -200,9 +200,15 @@ section.s.alt{background:var(--panel)}
 .cbar{display:flex;align-items:center;gap:12px;margin-top:12px}
 .cnum{font:800 13px Figtree,sans-serif;color:var(--mute);min-width:52px}
 .cprog{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
-.cprog i{display:block;height:100%;width:var(--p,0%);background:var(--blue);border-radius:3px;transition:width .3s ease}
-.cbtn{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Figtree,sans-serif;cursor:pointer}
-.cbtn:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}.cbtn:disabled{opacity:.35;cursor:default}
+.cprog i{display:block;height:100%;width:100%;background:var(--blue);border-radius:3px;transform:scaleX(var(--p,0));transform-origin:left;transition:transform .3s ease}
+.cview{position:relative}
+.cbtn{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border-radius:999px;border:1px solid rgb(255 255 255/.25);background:rgb(13 16 22/.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:.75;transition:opacity .25s ease,background-color .2s ease}
+.cbtn.prev{left:12px}.cbtn.next{right:12px}
+.cbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cview:hover .cbtn,.cbtn:focus-visible{opacity:1}.cbtn:hover{background:rgb(13 16 22/.68)}
+.cbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cbtn:disabled{opacity:0;pointer-events:none}
+@media(hover:none){.cbtn{width:38px;height:38px;margin-top:-19px;opacity:.6}}
 @media(max-width:720px){.car{--h:250px}.sl{max-width:86%}}
 .more{margin-top:14px}
 .more summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--blue);list-style:none;display:inline-flex;gap:6px;align-items:center}
@@ -476,10 +482,10 @@ const GROUPS=[['all','전체'],['launch','브랜드 런칭'],['d2c','D2C 운영'
 
 let LB=[],li=0;
 function galHTML(list,title){
-  if(list.length>1) return `<div class="car" data-car><div class="ctrk" tabindex="0" role="region" aria-label="${title} 이미지 ${list.length}장, 좌우로 넘겨 보기">${list.map(x=>{
+  if(list.length>1) return `<div class="car" data-car><div class="cview"><div class="ctrk" tabindex="0" role="region" aria-label="${title} 이미지 ${list.length}장, 좌우로 넘겨 보기">${list.map(x=>{
     const s=SZ[x.n]||[4,3],ar=s[0]/s[1],tall=ar<0.5,i=LB.push({n:x.n,c:x.c,t:title})-1;
-    return `<button type="button" class="sl${tall?' tall':''}" data-lb="${i}" style="--ar:${tall?0.62:ar.toFixed(4)}" aria-label="${x.c} 크게 보기">${tall?'':`<img class="bk" src="${src(x.n)}" alt="" aria-hidden="true" loading="lazy" draggable="false">`}<img class="im" src="${src(x.n)}" alt="${x.c}" loading="lazy" draggable="false" width="${s[0]}" height="${s[1]}">${tall?'<span class="tg">긴 이미지</span>':''}<span class="cap2">${x.c}</span></button>`;}).join('')}</div>
-    <div class="cbar"><span class="cnum num">1 / ${list.length}</span><div class="cprog"><i></i></div><button type="button" class="cbtn" data-dir="-1" aria-label="이전 이미지">←</button><button type="button" class="cbtn" data-dir="1" aria-label="다음 이미지">→</button></div></div>`;
+    return `<button type="button" class="sl${tall?' tall':''}" data-lb="${i}" style="--ar:${tall?0.62:ar.toFixed(4)}" aria-label="${x.c} 크게 보기">${tall?'':`<img class="bk" src="${src(x.n)}" alt="" aria-hidden="true" loading="lazy" draggable="false">`}<img class="im" src="${src(x.n)}" alt="${x.c}" loading="lazy" draggable="false" width="${s[0]}" height="${s[1]}">${tall?'<span class="tg">긴 이미지</span>':''}<span class="cap2">${x.c}</span></button>`;}).join('')}</div><button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 이미지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn next" data-dir="1" aria-label="다음 이미지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="cbar"><span class="cnum num">1 / ${list.length}</span><div class="cprog"><i></i></div></div></div>`;
   return `<div class="gal">${list.map(x=>{const s=SZ[x.n]||[4,3],ar=s[0]/s[1],tall=ar<0.45;
     const i=LB.push({n:x.n,c:x.c,t:title})-1;
     const shown=tall?'3/4':`${s[0]}/${s[1]}`;
@@ -540,7 +546,7 @@ function initCars(){
     const go=i=>t.scrollTo({left:sl[Math.max(0,Math.min(sl.length-1,i))].offsetLeft,behavior:RM.matches?'auto':'smooth'});
     const next=()=>{const i=sl.findIndex(s=>s.offsetLeft>t.scrollLeft+8);go(atEnd()||i<0?0:i);};
     const prev=()=>{let k=0;sl.forEach((s,i)=>{if(s.offsetLeft<t.scrollLeft-8)k=i;});go(k);};
-    const upd=()=>{num.textContent=(cur()+1)+' / '+sl.length;prog.style.setProperty('--p',Math.min(100,(t.scrollLeft+t.clientWidth)/t.scrollWidth*100)+'%');pv.disabled=t.scrollLeft<4;nx.disabled=atEnd();};
+    const upd=()=>{num.textContent=(cur()+1)+' / '+sl.length;prog.style.setProperty('--p',Math.min(1,(t.scrollLeft+t.clientWidth)/t.scrollWidth).toFixed(3));pv.disabled=t.scrollLeft<4;nx.disabled=atEnd();};
     const stop=()=>{st.auto=false;};
     pv.addEventListener('click',()=>{stop();prev();});nx.addEventListener('click',()=>{stop();next();});
     t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
