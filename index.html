@@ -190,7 +190,9 @@ section.s.alt{background:var(--panel)}
 .ctrk::-webkit-scrollbar{display:none}
 .ctrk.drag{cursor:grabbing;scroll-snap-type:none}
 .ctrk:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.sl{position:relative;flex:0 0 auto;height:var(--h);width:calc(var(--h) * var(--ar));max-width:88%;scroll-snap-align:start;border:0;padding:0;margin:0;border-radius:12px;overflow:hidden;background:var(--panel);cursor:zoom-in;font:inherit;color:inherit;text-align:left}
+.sl{position:relative;flex:0 0 auto;display:flex;flex-direction:column;width:calc(var(--h) * var(--ar));max-width:88%;scroll-snap-align:start;border:0;padding:0;margin:0;background:none;cursor:zoom-in;font:inherit;color:inherit;text-align:left}
+.sb{position:relative;display:block;height:var(--h);border-radius:12px;overflow:hidden;background:var(--panel)}
+.cap3{display:block;padding:8px 2px 0;font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctrk.drag .sl{cursor:grabbing}
 .sl img{-webkit-user-drag:none;user-select:none}
 .sl .bk{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);max-width:none;object-fit:cover;filter:blur(24px) saturate(1.1);opacity:.55}
@@ -202,7 +204,7 @@ section.s.alt{background:var(--panel)}
 .cprog{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
 .cprog i{display:block;height:100%;width:100%;background:var(--blue);border-radius:3px;transform:scaleX(var(--p,0));transform-origin:left;transition:transform .3s ease}
 .cview{position:relative}
-.cbtn{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border-radius:999px;border:1px solid rgb(255 255 255/.25);background:rgb(13 16 22/.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:.75;transition:opacity .25s ease,background-color .2s ease}
+.cbtn{position:absolute;top:calc(var(--h) / 2);z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border-radius:999px;border:1px solid rgb(255 255 255/.25);background:rgb(13 16 22/.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:.75;transition:opacity .25s ease,background-color .2s ease}
 .cbtn.prev{left:12px}.cbtn.next{right:12px}
 .cbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cview:hover .cbtn,.cbtn:focus-visible{opacity:1}.cbtn:hover{background:rgb(13 16 22/.68)}
@@ -210,6 +212,21 @@ section.s.alt{background:var(--panel)}
 .cbtn:disabled{opacity:0;pointer-events:none}
 @media(hover:none){.cbtn{width:38px;height:38px;margin-top:-19px;opacity:.6}}
 @media(max-width:720px){.car{--h:250px}.sl{max-width:86%}}
+/* 케이스 새 구조: 헤드라인 · 역할 · 상황/한 일/결과 */
+.hd{font:800 clamp(19px,1.7vw,23px)/1.45 'Noto Sans KR',sans-serif;letter-spacing:-.02em;margin:16px 0 0;max-width:42em;word-break:keep-all}
+.rl{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:14px;color:var(--mute)}
+.rl b{color:var(--ink);font-weight:700;margin-right:6px}
+.sdr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.sdr>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;background:var(--bg)}
+.sdr h4{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--mute)}
+.sdr ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.55}
+.sdr li{position:relative;padding-left:14px;margin:7px 0;word-break:keep-all}
+.sdr li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--mute)}
+.sdr .did li::before{background:var(--blue)}
+.sdr .res{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.sdr .res h4{color:var(--good)}.sdr .res li::before{background:var(--good)}
+.sdr .res li b{color:var(--good)}
+@media(max-width:820px){.sdr{grid-template-columns:minmax(0,1fr)}}
 .more{margin-top:14px}
 .more summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--blue);list-style:none;display:inline-flex;gap:6px;align-items:center}
 .more summary::-webkit-details-marker{display:none}
@@ -448,6 +465,11 @@ const CASES=[
     gal:[g('ek-sales1','월별 구매액 추이 (2025.09~12)','w6'),g('ek-sales2','매출 성과','w6'),g('ek-login','로그인 창 디자인 개선','w3'),g('ek-review','리뷰 카운팅 디자인 적용','w3'),g('ek-color','컬러차트 시각화','w3'),g('ek-exp4','유통기한 임박 제품 캠페인','w3'),g('ek-exp1','자사몰 단독 구성','w4'),g('ek-exp2','자사몰 단독 구성','w4'),g('ek-exp3','자사몰 단독 구성','w4')]}
   ]},
  {id:'drpawpaw',n:'닥터포포 코리아',one:'영국 수입 뷰티 브랜드 · 자사몰 마케팅 총괄',p:'2023.11 ~ 2024.11',cat:['뷰티','생활용품'],ch:['NAVER','META','NAVER GFA','MOBON','CRITEO'],group:'d2c',
+  head:'월 최대 2억 원의 광고 예산을 운영하면서, 비수기에도 월 매출 1억 원 이상을 지켰습니다',
+  role:'자사몰 마케팅 총괄 · 퍼포먼스·CRM·콘텐츠 통합 리드',
+  sit:['영국 수입 뷰티 브랜드의 국내 자사몰','단일 제품 중심의 매출 구조','시즌을 타는 제품이라 비수기 매출 방어가 과제','수입 브랜드라 제품 자체를 바꾸기 어려운 조건'],
+  did:['Meta 광고 월 6천만~1억 8천만 원 집행, 자동·수동 캠페인 병행','GWP 4종을 기획·제작해 시즌·비시즌 프로모션 설계','데이터라이즈로 세그먼트별 리마인드·휴면 CRM 구축','와디즈 펀딩 2건 직접 리딩, 상세페이지 리뉴얼·A/B 테스트'],
+  res:['<b>전환율 약 +2%p</b> — GWP 적용 후 내부 전환율','<b>객단가 상승</b> — GWP 활용 월별 추이','단일 제품 → <b>세트·CRM 기반</b> D2C 매출 구조로 전환','고예산 퍼포먼스 + 콘텐츠·CRM 통합 운영 모델 구축'],
   kpi:[['2억 원','월 최대 광고 예산 운영'],['1억 원+','비수기 포함 월 매출 유지','g'],['2,000%+','와디즈 펀딩 달성률','g'],['50 → 150~200명','일 신규 회원 수','g']],
   steps:[['통합 운영',['카페24 자사몰 운영 및 상세페이지 구조 리뉴얼','Meta 광고 월 6천만~1억 8천만 원 예산 집행, 자동/수동 캠페인 병행','랜딩·상세페이지 A/B 테스트로 전환율 최적화']],
    ['비시즌 매출 방어',['시즌·비시즌 프로모션 기획 및 GWP 4종 기획·제작','GWP로 내부 전환율 약 2%p 상승, GWP 활용으로 월별 객단가 상승']],
@@ -484,7 +506,7 @@ let LB=[],li=0;
 function galHTML(list,title){
   if(list.length>1) return `<div class="car" data-car><div class="cview"><div class="ctrk" tabindex="0" role="region" aria-label="${title} 이미지 ${list.length}장, 좌우로 넘겨 보기">${list.map(x=>{
     const s=SZ[x.n]||[4,3],ar=s[0]/s[1],tall=ar<0.5,i=LB.push({n:x.n,c:x.c,t:title})-1;
-    return `<button type="button" class="sl${tall?' tall':''}" data-lb="${i}" style="--ar:${tall?0.62:ar.toFixed(4)}" aria-label="${x.c} 크게 보기">${tall?'':`<img class="bk" src="${src(x.n)}" alt="" aria-hidden="true" loading="lazy" draggable="false">`}<img class="im" src="${src(x.n)}" alt="${x.c}" loading="lazy" draggable="false" width="${s[0]}" height="${s[1]}">${tall?'<span class="tg">긴 이미지</span>':''}<span class="cap2">${x.c}</span></button>`;}).join('')}</div><button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 이미지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn next" data-dir="1" aria-label="다음 이미지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    return `<button type="button" class="sl${tall?' tall':''}" data-lb="${i}" style="--ar:${tall?0.62:ar.toFixed(4)}" aria-label="${x.c} 크게 보기"><span class="sb">${tall?'':`<img class="bk" src="${src(x.n)}" alt="" aria-hidden="true" loading="lazy" draggable="false">`}<img class="im" src="${src(x.n)}" alt="${x.c}" loading="lazy" draggable="false" width="${s[0]}" height="${s[1]}">${tall?'<span class="tg">긴 이미지</span>':''}</span><span class="cap3">${x.c}</span></button>`;}).join('')}</div><button type="button" class="cbtn prev" data-dir="-1" aria-label="이전 이미지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn next" data-dir="1" aria-label="다음 이미지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="cbar"><span class="cnum num">1 / ${list.length}</span><div class="cprog"><i></i></div></div></div>`;
   return `<div class="gal">${list.map(x=>{const s=SZ[x.n]||[4,3],ar=s[0]/s[1],tall=ar<0.45;
     const i=LB.push({n:x.n,c:x.c,t:title})-1;
@@ -496,7 +518,17 @@ const stepsHTML=s=>s?`<ol class="steps">${s.map(([t,ul])=>`<li><b>${t}</b><ul>${
 const whyHTML=w=>w?`<details class="more"><summary>역할과 의미</summary><div class="why">${w.role?`<div><b>역할 요약</b><ul>${w.role.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}<div style="grid-column:span ${w.role?2:3}"><b>성과 및 의미</b><ul>${w.res.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></details>`:'';
 function drawCases(){
   LB=[];
-  const one=c=>`<article class="case" id="case-${c.id}" data-group="${c.group}">
+  const lis=a=>a.map(x=>`<li>${x}</li>`).join('');
+  const v2=c=>`<article class="case" id="case-${c.id}" data-group="${c.group}">
+    <div class="ch"><div><h3>${c.n}</h3><p class="one">${c.one}</p></div><span class="period">${c.p}</span></div>
+    <p class="hd">${c.head}</p>
+    <p class="rl"><span><b>역할</b>${c.role}</span><span><b>업종</b>${c.cat.join(' · ')}</span><span><b>채널</b>${c.ch.join(' · ')}</span></p>
+    ${kpiHTML(c.kpi)}
+    <div class="sdr"><div class="sit"><h4>상황</h4><ul>${lis(c.sit)}</ul></div><div class="did"><h4>내가 한 일</h4><ul>${lis(c.did)}</ul></div><div class="res"><h4>결과</h4><ul>${lis(c.res)}</ul></div></div>
+    ${galHTML(c.gal,c.n)}
+    <details class="more"><summary>진행 과정 자세히</summary>${stepsHTML(c.steps)}</details>
+  </article>`;
+  const one=c=>c.head?v2(c):`<article class="case" id="case-${c.id}" data-group="${c.group}">
     <div class="ch"><div><h3>${c.n}</h3><p class="one">${c.one}</p></div><span class="period">${c.p}</span></div>
     <ul class="chips">${c.cat.map(x=>`<li class="cat">${x}</li>`).join('')}${c.ch.map(x=>`<li>${x}</li>`).join('')}</ul>
     ${kpiHTML(c.kpi)}${stepsHTML(c.steps)}${galHTML(c.gal,c.n)}${whyHTML(c.why)}
